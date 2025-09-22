@@ -1,0 +1,183 @@
+<mvc:View controllerName="salesorder.controller.worklistview"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    xmlns="sap.ui.table"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:core="sap.ui.core"
+    height="100%">
+    	<m:Page
+		showHeader="false"
+		enableScrolling="false"
+		>
+    	<m:content>
+     <!-- <m:Panel> -->
+                <fb:FilterBar id="filterbar" persistencyKey="myPersKey" useToolbar="false" search=".onSearch" 
+                filterChange=".onFilterChange" afterVariantLoad=".onAfterVariantLoad" 
+                showClearOnFB="true" clear="onClear">
+                    <fb:filterGroupItems>
+                        <!-- Company code filter -->
+                        <fb:FilterGroupItem name="Company Code" label="Company Code" 
+                        groupName="Group1" visibleInFilterBar="true">
+                        <fb:control>
+                        <m:ComboBox
+                            selectedKey="{oModel>/filters/ProductID}"
+                            items="{ path: 'oModel>/Products'}"
+                        >
+                        <core:Item
+                                key="{oModel>ProductID}"
+                                text="{oModel>ProductID}"
+                        />
+                        </m:ComboBox>
+                        </fb:control>
+                        </fb:FilterGroupItem>
+
+                     <!-- Sales Organization -->
+                        <fb:FilterGroupItem  name="Sales organization" label="Sales organization" groupName="Group2" visibleInFilterBar="true">
+                            <fb:control>
+                                <m:ComboBox selectedKey="">
+                                    
+                                </m:ComboBox>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+                        
+ <!-- Filter for Sold to party  -->
+                        <fb:FilterGroupItem  name="Sold to party " label="Sold to party " groupName="Group2" visibleInFilterBar="true">
+                            <fb:control>
+                                <m:ComboBox selectedKey="">
+                                    
+                                </m:ComboBox>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+
+
+                         </fb:filterGroupItems>
+                </fb:FilterBar>
+            <!-- </m:Panel> -->
+
+ <!-- Table for to show the open sales orders -->
+
+        <Table id="requestTable" alternateRowColors="true" rows="{oModel>/OrderDetails}"
+        selectionMode="None">
+   
+    	<!-- <headerToolbar>
+			<m:OverflowToolbar>
+				<m:content>
+					<m:Title text="Manage Sales Order" level="H2"/>
+					<m:ToolbarSpacer />
+					<m:ToggleButton
+						text="Create Purchase Order"
+						press="onToggleInfoToolbar" width="180px" icon="sap-icon://create" type="Accept"/>
+				</m:content>
+			</m:OverflowToolbar>
+		</headerToolbar> -->
+
+                    <columns>
+                    <Column width="11rem">
+						<m:Label text="Company Code" />
+						<template>
+							<m:Text text="{oModel>ProductID}" wrapping="false" />
+						</template>
+					</Column>
+
+                    <Column width="10rem">
+                            <m:Label text="Sales organization"  />
+                            <template>
+							<m:Text text="{oModel>ProductName}" wrapping="false" />
+						</template>
+                    </Column>
+                    
+                    <Column width="10rem">
+                            <m:Label text="Sold to party " />
+                            <template>
+							<m:Text text="{oModel>QuantityPerUnit}" wrapping="false" />
+						</template>
+                    </Column>
+                        
+                    <Column width="10rem">
+                            <m:Label text="Plant" />
+                            <template>
+							<m:Text text="{oModel>UnitPrice}" wrapping="false" />
+						</template>
+                    </Column>
+                    
+                    <Column width="10rem">
+                            <m:Label text="Sales Document" />
+                            <template>
+							<m:Text text="{oModel>UnitsInStock}" wrapping="false" />
+						</template>
+                    </Column>
+                    
+                    <Column width="11rem">
+                            <m:Label text="Sales Document category" />
+                            <template>
+							<m:Text text="{oModel>UnitsOnOrder}" wrapping="false" />
+						</template>
+                    </Column>
+                    
+                    <Column width="10rem">
+                            <m:Label text="Crested On" />
+                            <template>
+							<m:Text text="{oModel>ReorderLevel}" wrapping="false" />
+						</template>
+                    </Column>
+                        
+                    <Column width="10rem">
+                            <m:Label text="Net Value" />
+                            <template>
+							<m:Text text="{oModel>CategoryID}" wrapping="false" />
+						</template>
+                    </Column>
+                    
+                    <Column width="10rem">
+                            <m:Label text="Distribution Channel" />
+                            <template>
+							<m:Text text="{oModel>SupplierID}" wrapping="false" />
+						</template>
+                    </Column>
+                        
+                    <Column width="10rem">
+                            <m:Label text="Division" />
+                            <template>
+							<m:Text text="{oModel>QuantityPerUnit}" wrapping="false" />
+						</template>
+                    </Column>
+                    
+                    <Column width="10rem">
+                            <m:Label text="Material" />
+                            <template>
+							<m:Text text="{oModel>UnitsOnOrder}" wrapping="false" />
+						</template>
+                    </Column>
+                    
+                    <Column width="10rem">
+                            <m:Label text="Sales order status" />
+                            <template>
+							<m:Text text="{oModel>ReorderLevel}" wrapping="false" />
+						</template>
+                        </Column>
+                    </columns>
+                   
+                        <!-- <m:cells>
+                            
+                            <m:Text text="ghfgh" />
+                            <m:Text text="jkh" />
+                            <m:Text text="hjuk" />
+                            <m:Text text="hjuk" />
+                            <m:Text text="hjuk" />
+                            <m:Text text="hjuk" />
+                            <m:Text text="hjuk" />
+                            <m:Text text="hjuk" />
+                            <m:Text text="hjuk" />
+                            <m:Text text="hjuk" />
+                            <m:Text text="hjuk" /> -->
+                            <!-- <Text text="{oModel>PurchaseOrderType}" /> -->
+                            <!-- <ObjectStatus text="{path: 'status', formatter: '._onFormatStateText'}" icon="{path: 'status', formatter: '._onFormatStateIcon'}" state="{path: 'status', formatter: '._onFormatState'}"/> -->
+                        <!-- </m:cells> -->
+                    <!-- </m:ColumnListItem> -->
+                  
+                </Table>
+                </m:content>
+
+    </m:Page>
+</mvc:View>

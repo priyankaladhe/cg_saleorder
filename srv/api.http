@@ -1,0 +1,7 @@
+### Trigger getData Action
+POST http://localhost:4004/odata/v4/my/getdata
+Content-Type: application/json
+
+{
+
+}
